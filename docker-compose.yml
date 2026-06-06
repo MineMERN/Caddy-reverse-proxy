@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - PORT:3000
+    restart: unless-stopped
+    deploy:
+      replicas: 3
+    # ports:
+    #   - "3000:3000"
+
+  caddy:
+    image: caddy
+    # container_name: caddy-reverse-proxy
+    restart: unless-stopped
+    ports:
+      - "8000:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro

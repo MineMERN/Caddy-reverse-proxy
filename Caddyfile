@@ -1,0 +1,19 @@
+:8080 { 
+	# this 8080 port where our caddy run inside contianer
+	handle { 
+		# what this handle does?
+		reverse_proxy app:3000 {
+			# is reverse_proxy is key work? app is our container name and 3000 is our server port inside the container?
+
+            header_up Host {host}
+			# what Host {host} does?
+            header_up X-Real-IP {remote}
+			# what x-real-IP {remote} does?
+            header_up X-Forwarded-For {remote}
+			# what x-forwarded-for {remote} does?
+            header_up X-Forwarded-Proto {scheme}
+			# what x-forwarded-proto {scheme} does?
+			# and in this four line what header_up key word does?
+		}
+	}
+}
